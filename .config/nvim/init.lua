@@ -52,6 +52,38 @@ vim.lsp.enable("clangd")
 vim.lsp.enable("gopls")
 vim.lsp.enable("pyright")
 vim.lsp.enable("rust_analyzer")
+vim.lsp.enable("bashls")
+vim.lsp.enable("perlpls")
+
+-- organize imports and format code on saving Go files
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(ev)
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    if not client or client.name ~= "gopls" then
+      return
+    end
+
+    vim.api.nvim_create_autocmd("BufWritePre", {
+      buffer = ev.buf,
+      callback = function()
+        -- organize imports
+        vim.lsp.buf.code_action({
+          context = {
+            only = { "source.organizeImports" },
+          },
+          apply = true,
+        })
+
+        -- format code
+        vim.lsp.buf.format({
+          bufnr = ev.buf,
+          id = client.id,
+          timeout_ms = 1000,
+        })
+      end,
+    })
+  end,
+})
 
 -- diagnotic quickfix
 vim.keymap.set("n", "<leader>q", function()
