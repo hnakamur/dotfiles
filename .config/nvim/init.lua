@@ -109,3 +109,14 @@ require('mini.files').setup()
 vim.keymap.set("n", "<leader>e", function()
   MiniFiles.open(vim.api.nvim_buf_get_name(0), true)
 end, { desc = "Open mini.files at current file" })
+
+vim.opt.grepprg = "rg --vimgrep"
+vim.opt.grepformat = "%f:%l:%c:%m"
+vim.api.nvim_create_autocmd("QuickFixCmdPost", {
+  pattern = "grep",
+  callback = function()
+    if #vim.fn.getqflist() > 0 then
+      vim.cmd("copen")
+    end
+  end
+})
