@@ -4,6 +4,12 @@ alias g=git
 source /usr/share/bash-completion/completions/git
 __git_complete g __git_main
 
+if type kubectl 2>/dev/null; then
+  alias k=kubectl
+  source <(kubectl completion bash)
+  complete -o default -F __start_kubectl k
+fi
+
 alias gg='git grep -I --line-number --no-index'
 
 alias ghqget='ghq get --no-recursive'
