@@ -1,0 +1,3 @@
+# set Ctrl-w to delete word using white space and the slash characters as word boundaries.
+stty werase undef
+bind '"\C-w": unix-filename-rubout'
