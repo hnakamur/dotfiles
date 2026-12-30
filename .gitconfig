@@ -33,6 +33,7 @@
 	tg = for-each-ref refs/tags --format='%(refname:short)%09%(*creatordate:iso)%09%(*committerdate:iso)' --sort=-*creatordate
 	conflicts = diff --name-only --diff-filter=U
 	delete-merged-branches = !git branch --merged | grep -v -E '^(\\*|  (main|master|develop|staging|release)$)' | xargs -r -n 1 git branch -d
+	rebase-sign = "!f() {\n  if [ -z \"$1\" ]; then\n    echo \"エラー: ベースコミットを指定してください\" >&2\n    echo \"使い方: git rebase-sign <ベースコミット>\" >&2\n    return 1\n  fi\n  git rebase -i \"$1\" --exec \"env GIT_AUTHOR_DATE=\\\"\\$(git log --no-walk --format=%ad)\\\" GIT_COMMITTER_DATE=\\\"\\$(git log --no-walk --format=%cd)\\\" git commit --amend --allow-empty --no-edit --no-verify -S --reset-author\"\n}; f"
 
 	change = codereview change
 	gofmt = codereview gofmt
